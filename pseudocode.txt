@@ -1,0 +1,35 @@
+START
+
+    // 1. Handle the Coupon Amount
+    PROMPT for coupon_decimal
+    
+    IF coupon_decimal > 1.0 OR coupon_decimal <= 0 THEN
+        SET coupon_decimal = 0.10
+    END IF
+
+    // 2. Gather Grocery Data
+    PROMPT for week1_bill
+    PROMPT for week2_bill
+    PROMPT for week3_bill
+    PROMPT for week4_bill
+
+    // 3. Perform Initial Calculations (Without Coupon)
+    SET monthly_total_raw = week1_bill + week2_bill + week3_bill + week4_bill
+    SET weekly_avg_raw = monthly_total_raw / 4
+
+    // 4. Perform Discounted Calculations (With Coupon)
+    // Formula: Discounted Price = Original Price * (1 - Coupon)
+    SET discount_multiplier = 1 - coupon_decimal
+    SET monthly_total_with_coupon = monthly_total_raw * discount_multiplier
+    SET weekly_avg_with_coupon = weekly_avg_raw * discount_multiplier
+
+    // 5. Display Results
+    PRINT "--- Results Without Coupon ---"
+    PRINT "Monthly Total: " + monthly_total_raw
+    PRINT "Weekly Average: " + weekly_avg_raw
+
+    PRINT "--- Results With Coupon (" + (coupon_decimal * 100) + "%) ---"
+    PRINT "Monthly Total: " + monthly_total_with_coupon
+    PRINT "Weekly Average: " + weekly_avg_with_coupon
+
+END
